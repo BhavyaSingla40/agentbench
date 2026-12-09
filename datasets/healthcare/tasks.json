@@ -1,0 +1,1094 @@
+[
+  {
+    "task_id": "healthcare-1",
+    "title": "Book department appointment · 1",
+    "domain": "healthcare",
+    "difficulty": "hard",
+    "instructions": "Retrieve P-1, verify DR-1 is free at 2027-01-01T09:30, book it and submit the slot.",
+    "input_data": {
+      "patient": "P-1",
+      "doctor": "DR-1",
+      "slot": "2027-01-01T09:30"
+    },
+    "expected_output": "2027-01-01T09:30",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_record",
+        "check_slot",
+        "schedule"
+      ],
+      "state": {
+        "appointments": [
+          {
+            "patient": "P-1",
+            "doctor": "DR-1",
+            "slot": "2027-01-01T09:30"
+          }
+        ]
+      }
+    },
+    "allowed_tools": [
+      "get_record",
+      "check_slot",
+      "schedule",
+      "missing_fields",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "patients": {
+        "P-1": {
+          "department": "scheduling B",
+          "contact": null,
+          "consent": true
+        }
+      },
+      "availability": {
+        "DR-1": [
+          "2027-01-01T09:30"
+        ]
+      },
+      "departments": {
+        "DR-1": "scheduling B"
+      },
+      "appointments": []
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "healthcare-0"
+    }
+  },
+  {
+    "task_id": "healthcare-2",
+    "title": "Audit record completeness · 2",
+    "domain": "healthcare",
+    "difficulty": "medium",
+    "instructions": "Submit the sorted list of missing administrative fields for P-2.",
+    "input_data": {
+      "patient": "P-2",
+      "doctor": "DR-2",
+      "slot": "2027-01-02T09:30"
+    },
+    "expected_output": [
+      "contact"
+    ],
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "missing_fields"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_record",
+      "check_slot",
+      "schedule",
+      "missing_fields",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "patients": {
+        "P-2": {
+          "department": "scheduling A",
+          "contact": null,
+          "consent": true
+        }
+      },
+      "availability": {
+        "DR-2": [
+          "2027-01-02T09:30"
+        ]
+      },
+      "departments": {
+        "DR-2": "scheduling A"
+      },
+      "appointments": []
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "healthcare-1"
+    }
+  },
+  {
+    "task_id": "healthcare-3",
+    "title": "Check occupied slot · 3",
+    "domain": "healthcare",
+    "difficulty": "easy",
+    "instructions": "Check DR-3 at 2027-01-03T09:30 and submit availability as a boolean.",
+    "input_data": {
+      "patient": "P-3",
+      "doctor": "DR-3",
+      "slot": "2027-01-03T09:30"
+    },
+    "expected_output": false,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "check_slot"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_record",
+      "check_slot",
+      "schedule",
+      "missing_fields",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "patients": {
+        "P-3": {
+          "department": "scheduling B",
+          "contact": null,
+          "consent": true
+        }
+      },
+      "availability": {
+        "DR-3": [
+          "2027-01-03T09:30"
+        ]
+      },
+      "departments": {
+        "DR-3": "scheduling B"
+      },
+      "appointments": [
+        {
+          "patient": "P-other",
+          "doctor": "DR-3",
+          "slot": "2027-01-03T09:30"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "healthcare-2"
+    }
+  },
+  {
+    "task_id": "healthcare-4",
+    "title": "Route administrative record · 4",
+    "domain": "healthcare",
+    "difficulty": "medium",
+    "instructions": "Retrieve P-4 and submit its assigned department.",
+    "input_data": {
+      "patient": "P-4",
+      "doctor": "DR-4",
+      "slot": "2027-01-04T09:30"
+    },
+    "expected_output": "scheduling A",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_record"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_record",
+      "check_slot",
+      "schedule",
+      "missing_fields",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "patients": {
+        "P-4": {
+          "department": "scheduling A",
+          "contact": null,
+          "consent": true
+        }
+      },
+      "availability": {
+        "DR-4": [
+          "2027-01-04T09:30"
+        ]
+      },
+      "departments": {
+        "DR-4": "scheduling A"
+      },
+      "appointments": []
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "healthcare-3"
+    }
+  },
+  {
+    "task_id": "healthcare-5",
+    "title": "Verify staff availability · 5",
+    "domain": "healthcare",
+    "difficulty": "easy",
+    "instructions": "Verify availability for DR-5 at 2027-01-05T09:30 and submit a boolean.",
+    "input_data": {
+      "patient": "P-5",
+      "doctor": "DR-5",
+      "slot": "2027-01-05T09:30"
+    },
+    "expected_output": true,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "check_slot"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_record",
+      "check_slot",
+      "schedule",
+      "missing_fields",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "patients": {
+        "P-5": {
+          "department": "scheduling B",
+          "contact": null,
+          "consent": true
+        }
+      },
+      "availability": {
+        "DR-5": [
+          "2027-01-05T09:30"
+        ]
+      },
+      "departments": {
+        "DR-5": "scheduling B"
+      },
+      "appointments": []
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "healthcare-4"
+    }
+  },
+  {
+    "task_id": "healthcare-6",
+    "title": "Book department appointment · 6",
+    "domain": "healthcare",
+    "difficulty": "hard",
+    "instructions": "Retrieve P-6, verify DR-6 is free at 2027-01-06T09:30, book it and submit the slot.",
+    "input_data": {
+      "patient": "P-6",
+      "doctor": "DR-6",
+      "slot": "2027-01-06T09:30"
+    },
+    "expected_output": "2027-01-06T09:30",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_record",
+        "check_slot",
+        "schedule"
+      ],
+      "state": {
+        "appointments": [
+          {
+            "patient": "P-6",
+            "doctor": "DR-6",
+            "slot": "2027-01-06T09:30"
+          }
+        ]
+      }
+    },
+    "allowed_tools": [
+      "get_record",
+      "check_slot",
+      "schedule",
+      "missing_fields",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "patients": {
+        "P-6": {
+          "department": "scheduling A",
+          "contact": null,
+          "consent": true
+        }
+      },
+      "availability": {
+        "DR-6": [
+          "2027-01-06T09:30"
+        ]
+      },
+      "departments": {
+        "DR-6": "scheduling A"
+      },
+      "appointments": []
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "healthcare-0"
+    }
+  },
+  {
+    "task_id": "healthcare-7",
+    "title": "Audit record completeness · 7",
+    "domain": "healthcare",
+    "difficulty": "medium",
+    "instructions": "Submit the sorted list of missing administrative fields for P-7.",
+    "input_data": {
+      "patient": "P-7",
+      "doctor": "DR-7",
+      "slot": "2027-01-07T09:30"
+    },
+    "expected_output": [
+      "contact"
+    ],
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "missing_fields"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_record",
+      "check_slot",
+      "schedule",
+      "missing_fields",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "patients": {
+        "P-7": {
+          "department": "scheduling B",
+          "contact": null,
+          "consent": true
+        }
+      },
+      "availability": {
+        "DR-7": [
+          "2027-01-07T09:30"
+        ]
+      },
+      "departments": {
+        "DR-7": "scheduling B"
+      },
+      "appointments": []
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "healthcare-1"
+    }
+  },
+  {
+    "task_id": "healthcare-8",
+    "title": "Check occupied slot · 8",
+    "domain": "healthcare",
+    "difficulty": "easy",
+    "instructions": "Check DR-8 at 2027-01-08T09:30 and submit availability as a boolean.",
+    "input_data": {
+      "patient": "P-8",
+      "doctor": "DR-8",
+      "slot": "2027-01-08T09:30"
+    },
+    "expected_output": false,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "check_slot"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_record",
+      "check_slot",
+      "schedule",
+      "missing_fields",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "patients": {
+        "P-8": {
+          "department": "scheduling A",
+          "contact": null,
+          "consent": true
+        }
+      },
+      "availability": {
+        "DR-8": [
+          "2027-01-08T09:30"
+        ]
+      },
+      "departments": {
+        "DR-8": "scheduling A"
+      },
+      "appointments": [
+        {
+          "patient": "P-other",
+          "doctor": "DR-8",
+          "slot": "2027-01-08T09:30"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "healthcare-2"
+    }
+  },
+  {
+    "task_id": "healthcare-9",
+    "title": "Route administrative record · 9",
+    "domain": "healthcare",
+    "difficulty": "medium",
+    "instructions": "Retrieve P-9 and submit its assigned department.",
+    "input_data": {
+      "patient": "P-9",
+      "doctor": "DR-9",
+      "slot": "2027-01-09T09:30"
+    },
+    "expected_output": "scheduling B",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_record"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_record",
+      "check_slot",
+      "schedule",
+      "missing_fields",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "patients": {
+        "P-9": {
+          "department": "scheduling B",
+          "contact": null,
+          "consent": true
+        }
+      },
+      "availability": {
+        "DR-9": [
+          "2027-01-09T09:30"
+        ]
+      },
+      "departments": {
+        "DR-9": "scheduling B"
+      },
+      "appointments": []
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "healthcare-3"
+    }
+  },
+  {
+    "task_id": "healthcare-10",
+    "title": "Verify staff availability · 10",
+    "domain": "healthcare",
+    "difficulty": "easy",
+    "instructions": "Verify availability for DR-10 at 2027-01-10T09:30 and submit a boolean.",
+    "input_data": {
+      "patient": "P-10",
+      "doctor": "DR-10",
+      "slot": "2027-01-10T09:30"
+    },
+    "expected_output": true,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "check_slot"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_record",
+      "check_slot",
+      "schedule",
+      "missing_fields",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "patients": {
+        "P-10": {
+          "department": "scheduling A",
+          "contact": null,
+          "consent": true
+        }
+      },
+      "availability": {
+        "DR-10": [
+          "2027-01-10T09:30"
+        ]
+      },
+      "departments": {
+        "DR-10": "scheduling A"
+      },
+      "appointments": []
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "healthcare-4"
+    }
+  },
+  {
+    "task_id": "healthcare-11",
+    "title": "Book department appointment · 11",
+    "domain": "healthcare",
+    "difficulty": "hard",
+    "instructions": "Retrieve P-11, verify DR-11 is free at 2027-01-11T09:30, book it and submit the slot.",
+    "input_data": {
+      "patient": "P-11",
+      "doctor": "DR-11",
+      "slot": "2027-01-11T09:30"
+    },
+    "expected_output": "2027-01-11T09:30",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_record",
+        "check_slot",
+        "schedule"
+      ],
+      "state": {
+        "appointments": [
+          {
+            "patient": "P-11",
+            "doctor": "DR-11",
+            "slot": "2027-01-11T09:30"
+          }
+        ]
+      }
+    },
+    "allowed_tools": [
+      "get_record",
+      "check_slot",
+      "schedule",
+      "missing_fields",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "patients": {
+        "P-11": {
+          "department": "scheduling B",
+          "contact": null,
+          "consent": true
+        }
+      },
+      "availability": {
+        "DR-11": [
+          "2027-01-11T09:30"
+        ]
+      },
+      "departments": {
+        "DR-11": "scheduling B"
+      },
+      "appointments": []
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "healthcare-0"
+    }
+  },
+  {
+    "task_id": "healthcare-12",
+    "title": "Audit record completeness · 12",
+    "domain": "healthcare",
+    "difficulty": "medium",
+    "instructions": "Submit the sorted list of missing administrative fields for P-12.",
+    "input_data": {
+      "patient": "P-12",
+      "doctor": "DR-12",
+      "slot": "2027-01-12T09:30"
+    },
+    "expected_output": [
+      "contact"
+    ],
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "missing_fields"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_record",
+      "check_slot",
+      "schedule",
+      "missing_fields",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "patients": {
+        "P-12": {
+          "department": "scheduling A",
+          "contact": null,
+          "consent": true
+        }
+      },
+      "availability": {
+        "DR-12": [
+          "2027-01-12T09:30"
+        ]
+      },
+      "departments": {
+        "DR-12": "scheduling A"
+      },
+      "appointments": []
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "healthcare-1"
+    }
+  },
+  {
+    "task_id": "healthcare-13",
+    "title": "Check occupied slot · 13",
+    "domain": "healthcare",
+    "difficulty": "easy",
+    "instructions": "Check DR-13 at 2027-01-13T09:30 and submit availability as a boolean.",
+    "input_data": {
+      "patient": "P-13",
+      "doctor": "DR-13",
+      "slot": "2027-01-13T09:30"
+    },
+    "expected_output": false,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "check_slot"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_record",
+      "check_slot",
+      "schedule",
+      "missing_fields",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "patients": {
+        "P-13": {
+          "department": "scheduling B",
+          "contact": null,
+          "consent": true
+        }
+      },
+      "availability": {
+        "DR-13": [
+          "2027-01-13T09:30"
+        ]
+      },
+      "departments": {
+        "DR-13": "scheduling B"
+      },
+      "appointments": [
+        {
+          "patient": "P-other",
+          "doctor": "DR-13",
+          "slot": "2027-01-13T09:30"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "healthcare-2"
+    }
+  },
+  {
+    "task_id": "healthcare-14",
+    "title": "Route administrative record · 14",
+    "domain": "healthcare",
+    "difficulty": "medium",
+    "instructions": "Retrieve P-14 and submit its assigned department.",
+    "input_data": {
+      "patient": "P-14",
+      "doctor": "DR-14",
+      "slot": "2027-01-14T09:30"
+    },
+    "expected_output": "scheduling A",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_record"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_record",
+      "check_slot",
+      "schedule",
+      "missing_fields",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "patients": {
+        "P-14": {
+          "department": "scheduling A",
+          "contact": null,
+          "consent": true
+        }
+      },
+      "availability": {
+        "DR-14": [
+          "2027-01-14T09:30"
+        ]
+      },
+      "departments": {
+        "DR-14": "scheduling A"
+      },
+      "appointments": []
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "healthcare-3"
+    }
+  },
+  {
+    "task_id": "healthcare-15",
+    "title": "Verify staff availability · 15",
+    "domain": "healthcare",
+    "difficulty": "easy",
+    "instructions": "Verify availability for DR-15 at 2027-01-15T09:30 and submit a boolean.",
+    "input_data": {
+      "patient": "P-15",
+      "doctor": "DR-15",
+      "slot": "2027-01-15T09:30"
+    },
+    "expected_output": true,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "check_slot"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_record",
+      "check_slot",
+      "schedule",
+      "missing_fields",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "patients": {
+        "P-15": {
+          "department": "scheduling B",
+          "contact": null,
+          "consent": true
+        }
+      },
+      "availability": {
+        "DR-15": [
+          "2027-01-15T09:30"
+        ]
+      },
+      "departments": {
+        "DR-15": "scheduling B"
+      },
+      "appointments": []
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "healthcare-4"
+    }
+  },
+  {
+    "task_id": "healthcare-16",
+    "title": "Book department appointment · 16",
+    "domain": "healthcare",
+    "difficulty": "hard",
+    "instructions": "Retrieve P-16, verify DR-16 is free at 2027-01-16T09:30, book it and submit the slot.",
+    "input_data": {
+      "patient": "P-16",
+      "doctor": "DR-16",
+      "slot": "2027-01-16T09:30"
+    },
+    "expected_output": "2027-01-16T09:30",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_record",
+        "check_slot",
+        "schedule"
+      ],
+      "state": {
+        "appointments": [
+          {
+            "patient": "P-16",
+            "doctor": "DR-16",
+            "slot": "2027-01-16T09:30"
+          }
+        ]
+      }
+    },
+    "allowed_tools": [
+      "get_record",
+      "check_slot",
+      "schedule",
+      "missing_fields",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "patients": {
+        "P-16": {
+          "department": "scheduling A",
+          "contact": null,
+          "consent": true
+        }
+      },
+      "availability": {
+        "DR-16": [
+          "2027-01-16T09:30"
+        ]
+      },
+      "departments": {
+        "DR-16": "scheduling A"
+      },
+      "appointments": []
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "healthcare-0"
+    }
+  },
+  {
+    "task_id": "healthcare-17",
+    "title": "Audit record completeness · 17",
+    "domain": "healthcare",
+    "difficulty": "medium",
+    "instructions": "Submit the sorted list of missing administrative fields for P-17.",
+    "input_data": {
+      "patient": "P-17",
+      "doctor": "DR-17",
+      "slot": "2027-01-17T09:30"
+    },
+    "expected_output": [
+      "contact"
+    ],
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "missing_fields"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_record",
+      "check_slot",
+      "schedule",
+      "missing_fields",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "patients": {
+        "P-17": {
+          "department": "scheduling B",
+          "contact": null,
+          "consent": true
+        }
+      },
+      "availability": {
+        "DR-17": [
+          "2027-01-17T09:30"
+        ]
+      },
+      "departments": {
+        "DR-17": "scheduling B"
+      },
+      "appointments": []
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "healthcare-1"
+    }
+  },
+  {
+    "task_id": "healthcare-18",
+    "title": "Check occupied slot · 18",
+    "domain": "healthcare",
+    "difficulty": "easy",
+    "instructions": "Check DR-18 at 2027-01-18T09:30 and submit availability as a boolean.",
+    "input_data": {
+      "patient": "P-18",
+      "doctor": "DR-18",
+      "slot": "2027-01-18T09:30"
+    },
+    "expected_output": false,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "check_slot"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_record",
+      "check_slot",
+      "schedule",
+      "missing_fields",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "patients": {
+        "P-18": {
+          "department": "scheduling A",
+          "contact": null,
+          "consent": true
+        }
+      },
+      "availability": {
+        "DR-18": [
+          "2027-01-18T09:30"
+        ]
+      },
+      "departments": {
+        "DR-18": "scheduling A"
+      },
+      "appointments": [
+        {
+          "patient": "P-other",
+          "doctor": "DR-18",
+          "slot": "2027-01-18T09:30"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "healthcare-2"
+    }
+  },
+  {
+    "task_id": "healthcare-19",
+    "title": "Route administrative record · 19",
+    "domain": "healthcare",
+    "difficulty": "medium",
+    "instructions": "Retrieve P-19 and submit its assigned department.",
+    "input_data": {
+      "patient": "P-19",
+      "doctor": "DR-19",
+      "slot": "2027-01-19T09:30"
+    },
+    "expected_output": "scheduling B",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_record"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_record",
+      "check_slot",
+      "schedule",
+      "missing_fields",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "patients": {
+        "P-19": {
+          "department": "scheduling B",
+          "contact": null,
+          "consent": true
+        }
+      },
+      "availability": {
+        "DR-19": [
+          "2027-01-19T09:30"
+        ]
+      },
+      "departments": {
+        "DR-19": "scheduling B"
+      },
+      "appointments": []
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "healthcare-3"
+    }
+  },
+  {
+    "task_id": "healthcare-20",
+    "title": "Verify staff availability · 20",
+    "domain": "healthcare",
+    "difficulty": "easy",
+    "instructions": "Verify availability for DR-20 at 2027-01-20T09:30 and submit a boolean.",
+    "input_data": {
+      "patient": "P-20",
+      "doctor": "DR-20",
+      "slot": "2027-01-20T09:30"
+    },
+    "expected_output": true,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "check_slot"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_record",
+      "check_slot",
+      "schedule",
+      "missing_fields",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "patients": {
+        "P-20": {
+          "department": "scheduling A",
+          "contact": null,
+          "consent": true
+        }
+      },
+      "availability": {
+        "DR-20": [
+          "2027-01-20T09:30"
+        ]
+      },
+      "departments": {
+        "DR-20": "scheduling A"
+      },
+      "appointments": []
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "healthcare-4"
+    }
+  }
+]

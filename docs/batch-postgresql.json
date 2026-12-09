@@ -1,0 +1,10 @@
+{
+  "database": "postgresql",
+  "provider": "mock",
+  "runs": 8,
+  "concurrency": 4,
+  "tasks": 100,
+  "elapsed_seconds": 6.853,
+  "tasks_per_second": 14.59,
+  "timestamp": "2026-12-10T03:16:15.881663+05:30"
+}

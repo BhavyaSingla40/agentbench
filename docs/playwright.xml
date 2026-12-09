@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="7.588827999999998">
+<testsuite name="workspace.spec.js" timestamp="2026-12-09T21:47:29.861Z" hostname="" tests="2" failures="0" skipped="0" time="4.579" errors="0">
+<testcase name="register, launch, inspect replay and navigate on mobile" classname="workspace.spec.js" time="3.319">
+</testcase>
+<testcase name="protected routes, invalid credentials and required form fields" classname="workspace.spec.js" time="1.26">
+</testcase>
+</testsuite>
+</testsuites>

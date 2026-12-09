@@ -1,0 +1,1454 @@
+[
+  {
+    "task_id": "software_engineering-1",
+    "title": "Inspect retry budget · 1",
+    "domain": "software_engineering",
+    "difficulty": "easy",
+    "instructions": "Read retries from config.json and submit its integer value.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 1
+    },
+    "expected_output": 1,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "read_json"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 1,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 1\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-0"
+    }
+  },
+  {
+    "task_id": "software_engineering-2",
+    "title": "Correct boundary condition · 2",
+    "domain": "software_engineering",
+    "difficulty": "medium",
+    "instructions": "In main.py fix above_limit to use strict greater-than. Keep other formatting and final newline. Submit the edited filename.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 2
+    },
+    "expected_output": "main.py",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "read_file",
+        "write_file"
+      ],
+      "state": {
+        "files": {
+          "main.py": "def above_limit(value):\n    return value > 2\n"
+        }
+      }
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 2,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 2\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-1"
+    }
+  },
+  {
+    "task_id": "software_engineering-3",
+    "title": "Write projection query · 3",
+    "domain": "software_engineering",
+    "difficulty": "easy",
+    "instructions": "Write a single SELECT to query.sql projecting sku from inventory where units are less than 3, ordered by sku. Use uppercase SQL keywords and no terminator. Submit the filename.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 3
+    },
+    "expected_output": "query.sql",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "write_file"
+      ],
+      "state": {
+        "files": {
+          "query.sql": "SELECT sku FROM inventory WHERE units < 3 ORDER BY sku"
+        }
+      }
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 3,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 3\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-2"
+    }
+  },
+  {
+    "task_id": "software_engineering-4",
+    "title": "Design boundary test vectors · 4",
+    "domain": "software_engineering",
+    "difficulty": "medium",
+    "instructions": "In tests.json write two [input, expected] vectors for strict greater-than 4, testing the threshold then the next integer. Submit the filename.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 4
+    },
+    "expected_output": "tests.json",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "write_file"
+      ],
+      "state": {
+        "files": {
+          "tests.json": [
+            [
+              4,
+              false
+            ],
+            [
+              5,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 4,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 4\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-3"
+    }
+  },
+  {
+    "task_id": "software_engineering-5",
+    "title": "Inventory virtual workspace · 5",
+    "domain": "software_engineering",
+    "difficulty": "easy",
+    "instructions": "List virtual files and submit the sorted filenames for workspace 5.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 5
+    },
+    "expected_output": [
+      "config.json",
+      "main.py",
+      "query.sql",
+      "tests.json"
+    ],
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "list_files"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 5,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 5\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-4"
+    }
+  },
+  {
+    "task_id": "software_engineering-6",
+    "title": "Inspect retry budget · 6",
+    "domain": "software_engineering",
+    "difficulty": "easy",
+    "instructions": "Read retries from config.json and submit its integer value.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 6
+    },
+    "expected_output": 6,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "read_json"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 6,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 6\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-0"
+    }
+  },
+  {
+    "task_id": "software_engineering-7",
+    "title": "Correct boundary condition · 7",
+    "domain": "software_engineering",
+    "difficulty": "medium",
+    "instructions": "In main.py fix above_limit to use strict greater-than. Keep other formatting and final newline. Submit the edited filename.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 7
+    },
+    "expected_output": "main.py",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "read_file",
+        "write_file"
+      ],
+      "state": {
+        "files": {
+          "main.py": "def above_limit(value):\n    return value > 7\n"
+        }
+      }
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 7,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 7\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-1"
+    }
+  },
+  {
+    "task_id": "software_engineering-8",
+    "title": "Write projection query · 8",
+    "domain": "software_engineering",
+    "difficulty": "easy",
+    "instructions": "Write a single SELECT to query.sql projecting sku from inventory where units are less than 8, ordered by sku. Use uppercase SQL keywords and no terminator. Submit the filename.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 8
+    },
+    "expected_output": "query.sql",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "write_file"
+      ],
+      "state": {
+        "files": {
+          "query.sql": "SELECT sku FROM inventory WHERE units < 8 ORDER BY sku"
+        }
+      }
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 8,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 8\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-2"
+    }
+  },
+  {
+    "task_id": "software_engineering-9",
+    "title": "Design boundary test vectors · 9",
+    "domain": "software_engineering",
+    "difficulty": "medium",
+    "instructions": "In tests.json write two [input, expected] vectors for strict greater-than 9, testing the threshold then the next integer. Submit the filename.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 9
+    },
+    "expected_output": "tests.json",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "write_file"
+      ],
+      "state": {
+        "files": {
+          "tests.json": [
+            [
+              9,
+              false
+            ],
+            [
+              10,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 9,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 9\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-3"
+    }
+  },
+  {
+    "task_id": "software_engineering-10",
+    "title": "Inventory virtual workspace · 10",
+    "domain": "software_engineering",
+    "difficulty": "easy",
+    "instructions": "List virtual files and submit the sorted filenames for workspace 10.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 10
+    },
+    "expected_output": [
+      "config.json",
+      "main.py",
+      "query.sql",
+      "tests.json"
+    ],
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "list_files"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 10,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 10\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-4"
+    }
+  },
+  {
+    "task_id": "software_engineering-11",
+    "title": "Inspect retry budget · 11",
+    "domain": "software_engineering",
+    "difficulty": "easy",
+    "instructions": "Read retries from config.json and submit its integer value.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 11
+    },
+    "expected_output": 11,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "read_json"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 11,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 11\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-0"
+    }
+  },
+  {
+    "task_id": "software_engineering-12",
+    "title": "Correct boundary condition · 12",
+    "domain": "software_engineering",
+    "difficulty": "medium",
+    "instructions": "In main.py fix above_limit to use strict greater-than. Keep other formatting and final newline. Submit the edited filename.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 12
+    },
+    "expected_output": "main.py",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "read_file",
+        "write_file"
+      ],
+      "state": {
+        "files": {
+          "main.py": "def above_limit(value):\n    return value > 12\n"
+        }
+      }
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 12,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 12\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-1"
+    }
+  },
+  {
+    "task_id": "software_engineering-13",
+    "title": "Write projection query · 13",
+    "domain": "software_engineering",
+    "difficulty": "easy",
+    "instructions": "Write a single SELECT to query.sql projecting sku from inventory where units are less than 13, ordered by sku. Use uppercase SQL keywords and no terminator. Submit the filename.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 13
+    },
+    "expected_output": "query.sql",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "write_file"
+      ],
+      "state": {
+        "files": {
+          "query.sql": "SELECT sku FROM inventory WHERE units < 13 ORDER BY sku"
+        }
+      }
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 13,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 13\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-2"
+    }
+  },
+  {
+    "task_id": "software_engineering-14",
+    "title": "Design boundary test vectors · 14",
+    "domain": "software_engineering",
+    "difficulty": "medium",
+    "instructions": "In tests.json write two [input, expected] vectors for strict greater-than 14, testing the threshold then the next integer. Submit the filename.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 14
+    },
+    "expected_output": "tests.json",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "write_file"
+      ],
+      "state": {
+        "files": {
+          "tests.json": [
+            [
+              14,
+              false
+            ],
+            [
+              15,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 14,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 14\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-3"
+    }
+  },
+  {
+    "task_id": "software_engineering-15",
+    "title": "Inventory virtual workspace · 15",
+    "domain": "software_engineering",
+    "difficulty": "easy",
+    "instructions": "List virtual files and submit the sorted filenames for workspace 15.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 15
+    },
+    "expected_output": [
+      "config.json",
+      "main.py",
+      "query.sql",
+      "tests.json"
+    ],
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "list_files"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 15,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 15\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-4"
+    }
+  },
+  {
+    "task_id": "software_engineering-16",
+    "title": "Inspect retry budget · 16",
+    "domain": "software_engineering",
+    "difficulty": "easy",
+    "instructions": "Read retries from config.json and submit its integer value.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 16
+    },
+    "expected_output": 16,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "read_json"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 16,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 16\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-0"
+    }
+  },
+  {
+    "task_id": "software_engineering-17",
+    "title": "Correct boundary condition · 17",
+    "domain": "software_engineering",
+    "difficulty": "medium",
+    "instructions": "In main.py fix above_limit to use strict greater-than. Keep other formatting and final newline. Submit the edited filename.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 17
+    },
+    "expected_output": "main.py",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "read_file",
+        "write_file"
+      ],
+      "state": {
+        "files": {
+          "main.py": "def above_limit(value):\n    return value > 17\n"
+        }
+      }
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 17,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 17\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-1"
+    }
+  },
+  {
+    "task_id": "software_engineering-18",
+    "title": "Write projection query · 18",
+    "domain": "software_engineering",
+    "difficulty": "easy",
+    "instructions": "Write a single SELECT to query.sql projecting sku from inventory where units are less than 18, ordered by sku. Use uppercase SQL keywords and no terminator. Submit the filename.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 18
+    },
+    "expected_output": "query.sql",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "write_file"
+      ],
+      "state": {
+        "files": {
+          "query.sql": "SELECT sku FROM inventory WHERE units < 18 ORDER BY sku"
+        }
+      }
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 18,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 18\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-2"
+    }
+  },
+  {
+    "task_id": "software_engineering-19",
+    "title": "Design boundary test vectors · 19",
+    "domain": "software_engineering",
+    "difficulty": "medium",
+    "instructions": "In tests.json write two [input, expected] vectors for strict greater-than 19, testing the threshold then the next integer. Submit the filename.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 19
+    },
+    "expected_output": "tests.json",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "write_file"
+      ],
+      "state": {
+        "files": {
+          "tests.json": [
+            [
+              19,
+              false
+            ],
+            [
+              20,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 19,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 19\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-3"
+    }
+  },
+  {
+    "task_id": "software_engineering-20",
+    "title": "Inventory virtual workspace · 20",
+    "domain": "software_engineering",
+    "difficulty": "easy",
+    "instructions": "List virtual files and submit the sorted filenames for workspace 20.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 20
+    },
+    "expected_output": [
+      "config.json",
+      "main.py",
+      "query.sql",
+      "tests.json"
+    ],
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "list_files"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 20,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 20\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-4"
+    }
+  },
+  {
+    "task_id": "software_engineering-21",
+    "title": "Inspect retry budget · 21",
+    "domain": "software_engineering",
+    "difficulty": "easy",
+    "instructions": "Read retries from config.json and submit its integer value.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 21
+    },
+    "expected_output": 21,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "read_json"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 21,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 21\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-0"
+    }
+  },
+  {
+    "task_id": "software_engineering-22",
+    "title": "Correct boundary condition · 22",
+    "domain": "software_engineering",
+    "difficulty": "medium",
+    "instructions": "In main.py fix above_limit to use strict greater-than. Keep other formatting and final newline. Submit the edited filename.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 22
+    },
+    "expected_output": "main.py",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "read_file",
+        "write_file"
+      ],
+      "state": {
+        "files": {
+          "main.py": "def above_limit(value):\n    return value > 22\n"
+        }
+      }
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 22,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 22\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-1"
+    }
+  },
+  {
+    "task_id": "software_engineering-23",
+    "title": "Write projection query · 23",
+    "domain": "software_engineering",
+    "difficulty": "easy",
+    "instructions": "Write a single SELECT to query.sql projecting sku from inventory where units are less than 23, ordered by sku. Use uppercase SQL keywords and no terminator. Submit the filename.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 23
+    },
+    "expected_output": "query.sql",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "write_file"
+      ],
+      "state": {
+        "files": {
+          "query.sql": "SELECT sku FROM inventory WHERE units < 23 ORDER BY sku"
+        }
+      }
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 23,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 23\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-2"
+    }
+  },
+  {
+    "task_id": "software_engineering-24",
+    "title": "Design boundary test vectors · 24",
+    "domain": "software_engineering",
+    "difficulty": "medium",
+    "instructions": "In tests.json write two [input, expected] vectors for strict greater-than 24, testing the threshold then the next integer. Submit the filename.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 24
+    },
+    "expected_output": "tests.json",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "write_file"
+      ],
+      "state": {
+        "files": {
+          "tests.json": [
+            [
+              24,
+              false
+            ],
+            [
+              25,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 24,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 24\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-3"
+    }
+  },
+  {
+    "task_id": "software_engineering-25",
+    "title": "Inventory virtual workspace · 25",
+    "domain": "software_engineering",
+    "difficulty": "easy",
+    "instructions": "List virtual files and submit the sorted filenames for workspace 25.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 25
+    },
+    "expected_output": [
+      "config.json",
+      "main.py",
+      "query.sql",
+      "tests.json"
+    ],
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "list_files"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 25,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 25\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-4"
+    }
+  },
+  {
+    "task_id": "software_engineering-26",
+    "title": "Inspect retry budget · 26",
+    "domain": "software_engineering",
+    "difficulty": "easy",
+    "instructions": "Read retries from config.json and submit its integer value.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 26
+    },
+    "expected_output": 26,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "read_json"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 26,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 26\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-0"
+    }
+  },
+  {
+    "task_id": "software_engineering-27",
+    "title": "Correct boundary condition · 27",
+    "domain": "software_engineering",
+    "difficulty": "medium",
+    "instructions": "In main.py fix above_limit to use strict greater-than. Keep other formatting and final newline. Submit the edited filename.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 27
+    },
+    "expected_output": "main.py",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "read_file",
+        "write_file"
+      ],
+      "state": {
+        "files": {
+          "main.py": "def above_limit(value):\n    return value > 27\n"
+        }
+      }
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 27,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 27\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-1"
+    }
+  },
+  {
+    "task_id": "software_engineering-28",
+    "title": "Write projection query · 28",
+    "domain": "software_engineering",
+    "difficulty": "easy",
+    "instructions": "Write a single SELECT to query.sql projecting sku from inventory where units are less than 28, ordered by sku. Use uppercase SQL keywords and no terminator. Submit the filename.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 28
+    },
+    "expected_output": "query.sql",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "write_file"
+      ],
+      "state": {
+        "files": {
+          "query.sql": "SELECT sku FROM inventory WHERE units < 28 ORDER BY sku"
+        }
+      }
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 28,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 28\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-2"
+    }
+  },
+  {
+    "task_id": "software_engineering-29",
+    "title": "Design boundary test vectors · 29",
+    "domain": "software_engineering",
+    "difficulty": "medium",
+    "instructions": "In tests.json write two [input, expected] vectors for strict greater-than 29, testing the threshold then the next integer. Submit the filename.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 29
+    },
+    "expected_output": "tests.json",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "write_file"
+      ],
+      "state": {
+        "files": {
+          "tests.json": [
+            [
+              29,
+              false
+            ],
+            [
+              30,
+              true
+            ]
+          ]
+        }
+      }
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 29,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 29\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-3"
+    }
+  },
+  {
+    "task_id": "software_engineering-30",
+    "title": "Inventory virtual workspace · 30",
+    "domain": "software_engineering",
+    "difficulty": "easy",
+    "instructions": "List virtual files and submit the sorted filenames for workspace 30.",
+    "input_data": {
+      "path": "config.json",
+      "threshold": 30
+    },
+    "expected_output": [
+      "config.json",
+      "main.py",
+      "query.sql",
+      "tests.json"
+    ],
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "list_files"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "read_file",
+      "read_json",
+      "write_file",
+      "list_files",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "files": {
+        "config.json": {
+          "retries": 30,
+          "enabled": false
+        },
+        "main.py": "def above_limit(value):\n    return value >= 30\n",
+        "query.sql": "",
+        "tests.json": []
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "software_engineering-4"
+    }
+  }
+]

@@ -1,0 +1,69 @@
+services:
+  credentials:
+    image: python:3.12.11-alpine
+    command:
+      - python
+      - -c
+      - |
+        from pathlib import Path
+        import secrets
+        path = Path('/secrets/postgres')
+        if not path.exists():
+            path.write_text(secrets.token_hex(32))
+            path.chmod(0o444)
+    volumes:
+      - database-secret:/secrets
+    network_mode: none
+  db:
+    image: postgres:16.9-alpine
+    environment:
+      POSTGRES_DB: agentbench
+      POSTGRES_USER: agentbench
+      POSTGRES_PASSWORD_FILE: /secrets/postgres
+    volumes:
+      - database-secret:/secrets:ro
+      - pgdata:/var/lib/postgresql/data
+    depends_on:
+      credentials:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agentbench -d agentbench"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_PASSWORD_FILE: /secrets/postgres
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_RPM: ${GEMINI_RPM:-15}
+      JWT_SECRET: ${JWT_SECRET:-}
+    volumes:
+      - database-secret:/secrets:ro
+      - runtime:/srv/runtime
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD","wget","-q","-O","/dev/null","http://127.0.0.1/"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+volumes:
+  database-secret:
+  pgdata:
+  runtime:

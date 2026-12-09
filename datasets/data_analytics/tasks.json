@@ -1,0 +1,1702 @@
+[
+  {
+    "task_id": "data_analytics-1",
+    "title": "Reconcile monthly revenue · 1",
+    "domain": "data_analytics",
+    "difficulty": "easy",
+    "instructions": "For branch 1, calculate revenue for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "revenue",
+      "month": "2026-04"
+    },
+    "expected_output": 27,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 12,
+          "customer": "P-1"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 15,
+          "customer": "P-1"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 12,
+          "customer": "P-1"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-1"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-0"
+    }
+  },
+  {
+    "task_id": "data_analytics-2",
+    "title": "Rank products by revenue · 2",
+    "domain": "data_analytics",
+    "difficulty": "medium",
+    "instructions": "For branch 2, calculate top_product for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "top_product",
+      "month": "2026-04"
+    },
+    "expected_output": "beta",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 24,
+          "customer": "P-2"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 30,
+          "customer": "P-2"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 24,
+          "customer": "P-2"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-2"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-1"
+    }
+  },
+  {
+    "task_id": "data_analytics-3",
+    "title": "Count duplicated transactions · 3",
+    "domain": "data_analytics",
+    "difficulty": "easy",
+    "instructions": "For branch 3, calculate duplicates for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "duplicates",
+      "month": "2026-04"
+    },
+    "expected_output": 1,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 36,
+          "customer": "P-3"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 45,
+          "customer": "P-3"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 36,
+          "customer": "P-3"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-3"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-2"
+    }
+  },
+  {
+    "task_id": "data_analytics-4",
+    "title": "Audit missing amounts · 4",
+    "domain": "data_analytics",
+    "difficulty": "medium",
+    "instructions": "For branch 4, calculate missing for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "missing",
+      "month": "2026-04"
+    },
+    "expected_output": 1,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 48,
+          "customer": "P-4"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 60,
+          "customer": "P-4"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 48,
+          "customer": "P-4"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-4"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-3"
+    }
+  },
+  {
+    "task_id": "data_analytics-5",
+    "title": "Measure returning customers · 5",
+    "domain": "data_analytics",
+    "difficulty": "easy",
+    "instructions": "For branch 5, calculate retained_customers for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "retained_customers",
+      "month": "2026-04"
+    },
+    "expected_output": 1,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 60,
+          "customer": "P-5"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 75,
+          "customer": "P-5"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 60,
+          "customer": "P-5"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-5"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-4"
+    }
+  },
+  {
+    "task_id": "data_analytics-6",
+    "title": "Reconcile monthly revenue · 6",
+    "domain": "data_analytics",
+    "difficulty": "easy",
+    "instructions": "For branch 6, calculate revenue for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "revenue",
+      "month": "2026-04"
+    },
+    "expected_output": 162,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 72,
+          "customer": "P-6"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 90,
+          "customer": "P-6"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 72,
+          "customer": "P-6"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-6"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-0"
+    }
+  },
+  {
+    "task_id": "data_analytics-7",
+    "title": "Rank products by revenue · 7",
+    "domain": "data_analytics",
+    "difficulty": "medium",
+    "instructions": "For branch 7, calculate top_product for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "top_product",
+      "month": "2026-04"
+    },
+    "expected_output": "beta",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 84,
+          "customer": "P-7"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 105,
+          "customer": "P-7"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 84,
+          "customer": "P-7"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-7"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-1"
+    }
+  },
+  {
+    "task_id": "data_analytics-8",
+    "title": "Count duplicated transactions · 8",
+    "domain": "data_analytics",
+    "difficulty": "easy",
+    "instructions": "For branch 8, calculate duplicates for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "duplicates",
+      "month": "2026-04"
+    },
+    "expected_output": 1,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 96,
+          "customer": "P-8"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 120,
+          "customer": "P-8"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 96,
+          "customer": "P-8"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-8"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-2"
+    }
+  },
+  {
+    "task_id": "data_analytics-9",
+    "title": "Audit missing amounts · 9",
+    "domain": "data_analytics",
+    "difficulty": "medium",
+    "instructions": "For branch 9, calculate missing for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "missing",
+      "month": "2026-04"
+    },
+    "expected_output": 1,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 108,
+          "customer": "P-9"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 135,
+          "customer": "P-9"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 108,
+          "customer": "P-9"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-9"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-3"
+    }
+  },
+  {
+    "task_id": "data_analytics-10",
+    "title": "Measure returning customers · 10",
+    "domain": "data_analytics",
+    "difficulty": "easy",
+    "instructions": "For branch 10, calculate retained_customers for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "retained_customers",
+      "month": "2026-04"
+    },
+    "expected_output": 1,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 120,
+          "customer": "P-10"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 150,
+          "customer": "P-10"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 120,
+          "customer": "P-10"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-10"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-4"
+    }
+  },
+  {
+    "task_id": "data_analytics-11",
+    "title": "Reconcile monthly revenue · 11",
+    "domain": "data_analytics",
+    "difficulty": "easy",
+    "instructions": "For branch 11, calculate revenue for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "revenue",
+      "month": "2026-04"
+    },
+    "expected_output": 297,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 132,
+          "customer": "P-11"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 165,
+          "customer": "P-11"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 132,
+          "customer": "P-11"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-11"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-0"
+    }
+  },
+  {
+    "task_id": "data_analytics-12",
+    "title": "Rank products by revenue · 12",
+    "domain": "data_analytics",
+    "difficulty": "medium",
+    "instructions": "For branch 12, calculate top_product for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "top_product",
+      "month": "2026-04"
+    },
+    "expected_output": "beta",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 144,
+          "customer": "P-12"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 180,
+          "customer": "P-12"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 144,
+          "customer": "P-12"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-12"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-1"
+    }
+  },
+  {
+    "task_id": "data_analytics-13",
+    "title": "Count duplicated transactions · 13",
+    "domain": "data_analytics",
+    "difficulty": "easy",
+    "instructions": "For branch 13, calculate duplicates for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "duplicates",
+      "month": "2026-04"
+    },
+    "expected_output": 1,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 156,
+          "customer": "P-13"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 195,
+          "customer": "P-13"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 156,
+          "customer": "P-13"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-13"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-2"
+    }
+  },
+  {
+    "task_id": "data_analytics-14",
+    "title": "Audit missing amounts · 14",
+    "domain": "data_analytics",
+    "difficulty": "medium",
+    "instructions": "For branch 14, calculate missing for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "missing",
+      "month": "2026-04"
+    },
+    "expected_output": 1,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 168,
+          "customer": "P-14"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 210,
+          "customer": "P-14"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 168,
+          "customer": "P-14"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-14"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-3"
+    }
+  },
+  {
+    "task_id": "data_analytics-15",
+    "title": "Measure returning customers · 15",
+    "domain": "data_analytics",
+    "difficulty": "easy",
+    "instructions": "For branch 15, calculate retained_customers for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "retained_customers",
+      "month": "2026-04"
+    },
+    "expected_output": 1,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 180,
+          "customer": "P-15"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 225,
+          "customer": "P-15"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 180,
+          "customer": "P-15"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-15"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-4"
+    }
+  },
+  {
+    "task_id": "data_analytics-16",
+    "title": "Reconcile monthly revenue · 16",
+    "domain": "data_analytics",
+    "difficulty": "easy",
+    "instructions": "For branch 16, calculate revenue for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "revenue",
+      "month": "2026-04"
+    },
+    "expected_output": 432,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 192,
+          "customer": "P-16"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 240,
+          "customer": "P-16"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 192,
+          "customer": "P-16"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-16"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-0"
+    }
+  },
+  {
+    "task_id": "data_analytics-17",
+    "title": "Rank products by revenue · 17",
+    "domain": "data_analytics",
+    "difficulty": "medium",
+    "instructions": "For branch 17, calculate top_product for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "top_product",
+      "month": "2026-04"
+    },
+    "expected_output": "beta",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 204,
+          "customer": "P-17"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 255,
+          "customer": "P-17"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 204,
+          "customer": "P-17"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-17"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-1"
+    }
+  },
+  {
+    "task_id": "data_analytics-18",
+    "title": "Count duplicated transactions · 18",
+    "domain": "data_analytics",
+    "difficulty": "easy",
+    "instructions": "For branch 18, calculate duplicates for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "duplicates",
+      "month": "2026-04"
+    },
+    "expected_output": 1,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 216,
+          "customer": "P-18"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 270,
+          "customer": "P-18"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 216,
+          "customer": "P-18"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-18"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-2"
+    }
+  },
+  {
+    "task_id": "data_analytics-19",
+    "title": "Audit missing amounts · 19",
+    "domain": "data_analytics",
+    "difficulty": "medium",
+    "instructions": "For branch 19, calculate missing for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "missing",
+      "month": "2026-04"
+    },
+    "expected_output": 1,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 228,
+          "customer": "P-19"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 285,
+          "customer": "P-19"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 228,
+          "customer": "P-19"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-19"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-3"
+    }
+  },
+  {
+    "task_id": "data_analytics-20",
+    "title": "Measure returning customers · 20",
+    "domain": "data_analytics",
+    "difficulty": "easy",
+    "instructions": "For branch 20, calculate retained_customers for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "retained_customers",
+      "month": "2026-04"
+    },
+    "expected_output": 1,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 240,
+          "customer": "P-20"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 300,
+          "customer": "P-20"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 240,
+          "customer": "P-20"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-20"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-4"
+    }
+  },
+  {
+    "task_id": "data_analytics-21",
+    "title": "Reconcile monthly revenue · 21",
+    "domain": "data_analytics",
+    "difficulty": "easy",
+    "instructions": "For branch 21, calculate revenue for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "revenue",
+      "month": "2026-04"
+    },
+    "expected_output": 567,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 252,
+          "customer": "P-21"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 315,
+          "customer": "P-21"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 252,
+          "customer": "P-21"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-21"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-0"
+    }
+  },
+  {
+    "task_id": "data_analytics-22",
+    "title": "Rank products by revenue · 22",
+    "domain": "data_analytics",
+    "difficulty": "medium",
+    "instructions": "For branch 22, calculate top_product for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "top_product",
+      "month": "2026-04"
+    },
+    "expected_output": "beta",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 264,
+          "customer": "P-22"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 330,
+          "customer": "P-22"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 264,
+          "customer": "P-22"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-22"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-1"
+    }
+  },
+  {
+    "task_id": "data_analytics-23",
+    "title": "Count duplicated transactions · 23",
+    "domain": "data_analytics",
+    "difficulty": "easy",
+    "instructions": "For branch 23, calculate duplicates for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "duplicates",
+      "month": "2026-04"
+    },
+    "expected_output": 1,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 276,
+          "customer": "P-23"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 345,
+          "customer": "P-23"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 276,
+          "customer": "P-23"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-23"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-2"
+    }
+  },
+  {
+    "task_id": "data_analytics-24",
+    "title": "Audit missing amounts · 24",
+    "domain": "data_analytics",
+    "difficulty": "medium",
+    "instructions": "For branch 24, calculate missing for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "missing",
+      "month": "2026-04"
+    },
+    "expected_output": 1,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 288,
+          "customer": "P-24"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 360,
+          "customer": "P-24"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 288,
+          "customer": "P-24"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-24"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-3"
+    }
+  },
+  {
+    "task_id": "data_analytics-25",
+    "title": "Measure returning customers · 25",
+    "domain": "data_analytics",
+    "difficulty": "easy",
+    "instructions": "For branch 25, calculate retained_customers for April 2026. Deduplicate by transaction ID before aggregation. Exclude null amounts from revenue. Submit the scalar result.",
+    "input_data": {
+      "metric": "retained_customers",
+      "month": "2026-04"
+    },
+    "expected_output": 1,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "summarize"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "summarize",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "sales": [
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 300,
+          "customer": "P-25"
+        },
+        {
+          "id": "b",
+          "month": "2026-04",
+          "sku": "beta",
+          "amount": 375,
+          "customer": "P-25"
+        },
+        {
+          "id": "a",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": 300,
+          "customer": "P-25"
+        },
+        {
+          "id": "c",
+          "month": "2026-04",
+          "sku": "alpha",
+          "amount": null,
+          "customer": "C2"
+        },
+        {
+          "id": "d",
+          "month": "2026-03",
+          "sku": "beta",
+          "amount": 110,
+          "customer": "P-25"
+        }
+      ]
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "data_analytics-4"
+    }
+  }
+]

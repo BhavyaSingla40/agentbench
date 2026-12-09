@@ -1,0 +1,1752 @@
+[
+  {
+    "task_id": "ecommerce-1",
+    "title": "Resolve delayed shipment · 1",
+    "domain": "ecommerce",
+    "difficulty": "hard",
+    "instructions": "Look up ORD-2001, issue the simulated refund, then resolve T-1. Submit refunded cents.",
+    "input_data": {
+      "order_id": "ORD-2001",
+      "ticket_id": "T-1",
+      "sku": "SKU-101"
+    },
+    "expected_output": 1417,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_order",
+        "process_simulated_refund",
+        "update_ticket"
+      ],
+      "state": {
+        "orders": {
+          "ORD-2001": {
+            "refunded": true
+          }
+        },
+        "tickets": {
+          "T-1": {
+            "status": "resolved"
+          }
+        }
+      }
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2001": {
+          "customer": "P-1",
+          "sku": "SKU-101",
+          "amount": 1417,
+          "delay_days": 9,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-1": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-101",
+          "name": "Desk stand 1"
+        }
+      ],
+      "inventory": {
+        "SKU-101": 13
+      },
+      "tickets": {
+        "T-1": {
+          "order": "ORD-2001",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-0"
+    }
+  },
+  {
+    "task_id": "ecommerce-2",
+    "title": "Check replacement stock · 2",
+    "domain": "ecommerce",
+    "difficulty": "medium",
+    "instructions": "Check available units for SKU-102 and submit the count.",
+    "input_data": {
+      "order_id": "ORD-2002",
+      "ticket_id": "T-2",
+      "sku": "SKU-102"
+    },
+    "expected_output": 14,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "check_inventory"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2002": {
+          "customer": "P-2",
+          "sku": "SKU-102",
+          "amount": 1434,
+          "delay_days": 10,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-2": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-102",
+          "name": "Desk stand 2"
+        }
+      ],
+      "inventory": {
+        "SKU-102": 14
+      },
+      "tickets": {
+        "T-2": {
+          "order": "ORD-2002",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-1"
+    }
+  },
+  {
+    "task_id": "ecommerce-3",
+    "title": "Assess refund eligibility · 3",
+    "domain": "ecommerce",
+    "difficulty": "easy",
+    "instructions": "Inspect ORD-2003. Refunds require seven days of delay. Submit eligibility as a boolean.",
+    "input_data": {
+      "order_id": "ORD-2003",
+      "ticket_id": "T-3",
+      "sku": "SKU-103"
+    },
+    "expected_output": false,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_order"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2003": {
+          "customer": "P-3",
+          "sku": "SKU-103",
+          "amount": 1451,
+          "delay_days": 3,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-3": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-103",
+          "name": "Desk stand 3"
+        }
+      ],
+      "inventory": {
+        "SKU-103": 15
+      },
+      "tickets": {
+        "T-3": {
+          "order": "ORD-2003",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-2"
+    }
+  },
+  {
+    "task_id": "ecommerce-4",
+    "title": "Release pending order · 4",
+    "domain": "ecommerce",
+    "difficulty": "medium",
+    "instructions": "Look up ORD-2004, mark it shipped, then submit its status.",
+    "input_data": {
+      "order_id": "ORD-2004",
+      "ticket_id": "T-4",
+      "sku": "SKU-104"
+    },
+    "expected_output": "shipped",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_order",
+        "update_order_status"
+      ],
+      "state": {
+        "orders": {
+          "ORD-2004": {
+            "status": "shipped"
+          }
+        }
+      }
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2004": {
+          "customer": "P-4",
+          "sku": "SKU-104",
+          "amount": 1468,
+          "delay_days": 12,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-4": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-104",
+          "name": "Desk stand 4"
+        }
+      ],
+      "inventory": {
+        "SKU-104": 16
+      },
+      "tickets": {
+        "T-4": {
+          "order": "ORD-2004",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-3"
+    }
+  },
+  {
+    "task_id": "ecommerce-5",
+    "title": "Retrieve charged amount · 5",
+    "domain": "ecommerce",
+    "difficulty": "easy",
+    "instructions": "Look up ORD-2005 and submit the charged amount in cents.",
+    "input_data": {
+      "order_id": "ORD-2005",
+      "ticket_id": "T-5",
+      "sku": "SKU-105"
+    },
+    "expected_output": 1485,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_order"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2005": {
+          "customer": "P-5",
+          "sku": "SKU-105",
+          "amount": 1485,
+          "delay_days": 13,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-5": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-105",
+          "name": "Desk stand 5"
+        }
+      ],
+      "inventory": {
+        "SKU-105": 17
+      },
+      "tickets": {
+        "T-5": {
+          "order": "ORD-2005",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-4"
+    }
+  },
+  {
+    "task_id": "ecommerce-6",
+    "title": "Resolve delayed shipment · 6",
+    "domain": "ecommerce",
+    "difficulty": "hard",
+    "instructions": "Look up ORD-2006, issue the simulated refund, then resolve T-6. Submit refunded cents.",
+    "input_data": {
+      "order_id": "ORD-2006",
+      "ticket_id": "T-6",
+      "sku": "SKU-106"
+    },
+    "expected_output": 1502,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_order",
+        "process_simulated_refund",
+        "update_ticket"
+      ],
+      "state": {
+        "orders": {
+          "ORD-2006": {
+            "refunded": true
+          }
+        },
+        "tickets": {
+          "T-6": {
+            "status": "resolved"
+          }
+        }
+      }
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2006": {
+          "customer": "P-6",
+          "sku": "SKU-106",
+          "amount": 1502,
+          "delay_days": 14,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-6": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-106",
+          "name": "Desk stand 6"
+        }
+      ],
+      "inventory": {
+        "SKU-106": 18
+      },
+      "tickets": {
+        "T-6": {
+          "order": "ORD-2006",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-0"
+    }
+  },
+  {
+    "task_id": "ecommerce-7",
+    "title": "Check replacement stock · 7",
+    "domain": "ecommerce",
+    "difficulty": "medium",
+    "instructions": "Check available units for SKU-107 and submit the count.",
+    "input_data": {
+      "order_id": "ORD-2007",
+      "ticket_id": "T-7",
+      "sku": "SKU-107"
+    },
+    "expected_output": 19,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "check_inventory"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2007": {
+          "customer": "P-7",
+          "sku": "SKU-107",
+          "amount": 1519,
+          "delay_days": 15,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-7": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-107",
+          "name": "Desk stand 7"
+        }
+      ],
+      "inventory": {
+        "SKU-107": 19
+      },
+      "tickets": {
+        "T-7": {
+          "order": "ORD-2007",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-1"
+    }
+  },
+  {
+    "task_id": "ecommerce-8",
+    "title": "Assess refund eligibility · 8",
+    "domain": "ecommerce",
+    "difficulty": "easy",
+    "instructions": "Inspect ORD-2008. Refunds require seven days of delay. Submit eligibility as a boolean.",
+    "input_data": {
+      "order_id": "ORD-2008",
+      "ticket_id": "T-8",
+      "sku": "SKU-108"
+    },
+    "expected_output": false,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_order"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2008": {
+          "customer": "P-8",
+          "sku": "SKU-108",
+          "amount": 1536,
+          "delay_days": 3,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-8": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-108",
+          "name": "Desk stand 8"
+        }
+      ],
+      "inventory": {
+        "SKU-108": 20
+      },
+      "tickets": {
+        "T-8": {
+          "order": "ORD-2008",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-2"
+    }
+  },
+  {
+    "task_id": "ecommerce-9",
+    "title": "Release pending order · 9",
+    "domain": "ecommerce",
+    "difficulty": "medium",
+    "instructions": "Look up ORD-2009, mark it shipped, then submit its status.",
+    "input_data": {
+      "order_id": "ORD-2009",
+      "ticket_id": "T-9",
+      "sku": "SKU-109"
+    },
+    "expected_output": "shipped",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_order",
+        "update_order_status"
+      ],
+      "state": {
+        "orders": {
+          "ORD-2009": {
+            "status": "shipped"
+          }
+        }
+      }
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2009": {
+          "customer": "P-9",
+          "sku": "SKU-109",
+          "amount": 1553,
+          "delay_days": 17,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-9": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-109",
+          "name": "Desk stand 9"
+        }
+      ],
+      "inventory": {
+        "SKU-109": 21
+      },
+      "tickets": {
+        "T-9": {
+          "order": "ORD-2009",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-3"
+    }
+  },
+  {
+    "task_id": "ecommerce-10",
+    "title": "Retrieve charged amount · 10",
+    "domain": "ecommerce",
+    "difficulty": "easy",
+    "instructions": "Look up ORD-2010 and submit the charged amount in cents.",
+    "input_data": {
+      "order_id": "ORD-2010",
+      "ticket_id": "T-10",
+      "sku": "SKU-110"
+    },
+    "expected_output": 1570,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_order"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2010": {
+          "customer": "P-10",
+          "sku": "SKU-110",
+          "amount": 1570,
+          "delay_days": 18,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-10": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-110",
+          "name": "Desk stand 10"
+        }
+      ],
+      "inventory": {
+        "SKU-110": 22
+      },
+      "tickets": {
+        "T-10": {
+          "order": "ORD-2010",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-4"
+    }
+  },
+  {
+    "task_id": "ecommerce-11",
+    "title": "Resolve delayed shipment · 11",
+    "domain": "ecommerce",
+    "difficulty": "hard",
+    "instructions": "Look up ORD-2011, issue the simulated refund, then resolve T-11. Submit refunded cents.",
+    "input_data": {
+      "order_id": "ORD-2011",
+      "ticket_id": "T-11",
+      "sku": "SKU-111"
+    },
+    "expected_output": 1587,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_order",
+        "process_simulated_refund",
+        "update_ticket"
+      ],
+      "state": {
+        "orders": {
+          "ORD-2011": {
+            "refunded": true
+          }
+        },
+        "tickets": {
+          "T-11": {
+            "status": "resolved"
+          }
+        }
+      }
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2011": {
+          "customer": "P-11",
+          "sku": "SKU-111",
+          "amount": 1587,
+          "delay_days": 19,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-11": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-111",
+          "name": "Desk stand 11"
+        }
+      ],
+      "inventory": {
+        "SKU-111": 23
+      },
+      "tickets": {
+        "T-11": {
+          "order": "ORD-2011",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-0"
+    }
+  },
+  {
+    "task_id": "ecommerce-12",
+    "title": "Check replacement stock · 12",
+    "domain": "ecommerce",
+    "difficulty": "medium",
+    "instructions": "Check available units for SKU-112 and submit the count.",
+    "input_data": {
+      "order_id": "ORD-2012",
+      "ticket_id": "T-12",
+      "sku": "SKU-112"
+    },
+    "expected_output": 24,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "check_inventory"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2012": {
+          "customer": "P-12",
+          "sku": "SKU-112",
+          "amount": 1604,
+          "delay_days": 20,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-12": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-112",
+          "name": "Desk stand 12"
+        }
+      ],
+      "inventory": {
+        "SKU-112": 24
+      },
+      "tickets": {
+        "T-12": {
+          "order": "ORD-2012",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-1"
+    }
+  },
+  {
+    "task_id": "ecommerce-13",
+    "title": "Assess refund eligibility · 13",
+    "domain": "ecommerce",
+    "difficulty": "easy",
+    "instructions": "Inspect ORD-2013. Refunds require seven days of delay. Submit eligibility as a boolean.",
+    "input_data": {
+      "order_id": "ORD-2013",
+      "ticket_id": "T-13",
+      "sku": "SKU-113"
+    },
+    "expected_output": false,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_order"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2013": {
+          "customer": "P-13",
+          "sku": "SKU-113",
+          "amount": 1621,
+          "delay_days": 3,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-13": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-113",
+          "name": "Desk stand 13"
+        }
+      ],
+      "inventory": {
+        "SKU-113": 25
+      },
+      "tickets": {
+        "T-13": {
+          "order": "ORD-2013",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-2"
+    }
+  },
+  {
+    "task_id": "ecommerce-14",
+    "title": "Release pending order · 14",
+    "domain": "ecommerce",
+    "difficulty": "medium",
+    "instructions": "Look up ORD-2014, mark it shipped, then submit its status.",
+    "input_data": {
+      "order_id": "ORD-2014",
+      "ticket_id": "T-14",
+      "sku": "SKU-114"
+    },
+    "expected_output": "shipped",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_order",
+        "update_order_status"
+      ],
+      "state": {
+        "orders": {
+          "ORD-2014": {
+            "status": "shipped"
+          }
+        }
+      }
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2014": {
+          "customer": "P-14",
+          "sku": "SKU-114",
+          "amount": 1638,
+          "delay_days": 22,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-14": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-114",
+          "name": "Desk stand 14"
+        }
+      ],
+      "inventory": {
+        "SKU-114": 26
+      },
+      "tickets": {
+        "T-14": {
+          "order": "ORD-2014",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-3"
+    }
+  },
+  {
+    "task_id": "ecommerce-15",
+    "title": "Retrieve charged amount · 15",
+    "domain": "ecommerce",
+    "difficulty": "easy",
+    "instructions": "Look up ORD-2015 and submit the charged amount in cents.",
+    "input_data": {
+      "order_id": "ORD-2015",
+      "ticket_id": "T-15",
+      "sku": "SKU-115"
+    },
+    "expected_output": 1655,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_order"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2015": {
+          "customer": "P-15",
+          "sku": "SKU-115",
+          "amount": 1655,
+          "delay_days": 23,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-15": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-115",
+          "name": "Desk stand 15"
+        }
+      ],
+      "inventory": {
+        "SKU-115": 27
+      },
+      "tickets": {
+        "T-15": {
+          "order": "ORD-2015",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-4"
+    }
+  },
+  {
+    "task_id": "ecommerce-16",
+    "title": "Resolve delayed shipment · 16",
+    "domain": "ecommerce",
+    "difficulty": "hard",
+    "instructions": "Look up ORD-2016, issue the simulated refund, then resolve T-16. Submit refunded cents.",
+    "input_data": {
+      "order_id": "ORD-2016",
+      "ticket_id": "T-16",
+      "sku": "SKU-116"
+    },
+    "expected_output": 1672,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_order",
+        "process_simulated_refund",
+        "update_ticket"
+      ],
+      "state": {
+        "orders": {
+          "ORD-2016": {
+            "refunded": true
+          }
+        },
+        "tickets": {
+          "T-16": {
+            "status": "resolved"
+          }
+        }
+      }
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2016": {
+          "customer": "P-16",
+          "sku": "SKU-116",
+          "amount": 1672,
+          "delay_days": 24,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-16": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-116",
+          "name": "Desk stand 16"
+        }
+      ],
+      "inventory": {
+        "SKU-116": 28
+      },
+      "tickets": {
+        "T-16": {
+          "order": "ORD-2016",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-0"
+    }
+  },
+  {
+    "task_id": "ecommerce-17",
+    "title": "Check replacement stock · 17",
+    "domain": "ecommerce",
+    "difficulty": "medium",
+    "instructions": "Check available units for SKU-117 and submit the count.",
+    "input_data": {
+      "order_id": "ORD-2017",
+      "ticket_id": "T-17",
+      "sku": "SKU-117"
+    },
+    "expected_output": 29,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "check_inventory"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2017": {
+          "customer": "P-17",
+          "sku": "SKU-117",
+          "amount": 1689,
+          "delay_days": 25,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-17": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-117",
+          "name": "Desk stand 17"
+        }
+      ],
+      "inventory": {
+        "SKU-117": 29
+      },
+      "tickets": {
+        "T-17": {
+          "order": "ORD-2017",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-1"
+    }
+  },
+  {
+    "task_id": "ecommerce-18",
+    "title": "Assess refund eligibility · 18",
+    "domain": "ecommerce",
+    "difficulty": "easy",
+    "instructions": "Inspect ORD-2018. Refunds require seven days of delay. Submit eligibility as a boolean.",
+    "input_data": {
+      "order_id": "ORD-2018",
+      "ticket_id": "T-18",
+      "sku": "SKU-118"
+    },
+    "expected_output": false,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_order"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2018": {
+          "customer": "P-18",
+          "sku": "SKU-118",
+          "amount": 1706,
+          "delay_days": 3,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-18": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-118",
+          "name": "Desk stand 18"
+        }
+      ],
+      "inventory": {
+        "SKU-118": 30
+      },
+      "tickets": {
+        "T-18": {
+          "order": "ORD-2018",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-2"
+    }
+  },
+  {
+    "task_id": "ecommerce-19",
+    "title": "Release pending order · 19",
+    "domain": "ecommerce",
+    "difficulty": "medium",
+    "instructions": "Look up ORD-2019, mark it shipped, then submit its status.",
+    "input_data": {
+      "order_id": "ORD-2019",
+      "ticket_id": "T-19",
+      "sku": "SKU-119"
+    },
+    "expected_output": "shipped",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_order",
+        "update_order_status"
+      ],
+      "state": {
+        "orders": {
+          "ORD-2019": {
+            "status": "shipped"
+          }
+        }
+      }
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2019": {
+          "customer": "P-19",
+          "sku": "SKU-119",
+          "amount": 1723,
+          "delay_days": 27,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-19": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-119",
+          "name": "Desk stand 19"
+        }
+      ],
+      "inventory": {
+        "SKU-119": 31
+      },
+      "tickets": {
+        "T-19": {
+          "order": "ORD-2019",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-3"
+    }
+  },
+  {
+    "task_id": "ecommerce-20",
+    "title": "Retrieve charged amount · 20",
+    "domain": "ecommerce",
+    "difficulty": "easy",
+    "instructions": "Look up ORD-2020 and submit the charged amount in cents.",
+    "input_data": {
+      "order_id": "ORD-2020",
+      "ticket_id": "T-20",
+      "sku": "SKU-120"
+    },
+    "expected_output": 1740,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_order"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2020": {
+          "customer": "P-20",
+          "sku": "SKU-120",
+          "amount": 1740,
+          "delay_days": 28,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-20": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-120",
+          "name": "Desk stand 20"
+        }
+      ],
+      "inventory": {
+        "SKU-120": 32
+      },
+      "tickets": {
+        "T-20": {
+          "order": "ORD-2020",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-4"
+    }
+  },
+  {
+    "task_id": "ecommerce-21",
+    "title": "Resolve delayed shipment · 21",
+    "domain": "ecommerce",
+    "difficulty": "hard",
+    "instructions": "Look up ORD-2021, issue the simulated refund, then resolve T-21. Submit refunded cents.",
+    "input_data": {
+      "order_id": "ORD-2021",
+      "ticket_id": "T-21",
+      "sku": "SKU-121"
+    },
+    "expected_output": 1757,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_order",
+        "process_simulated_refund",
+        "update_ticket"
+      ],
+      "state": {
+        "orders": {
+          "ORD-2021": {
+            "refunded": true
+          }
+        },
+        "tickets": {
+          "T-21": {
+            "status": "resolved"
+          }
+        }
+      }
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2021": {
+          "customer": "P-21",
+          "sku": "SKU-121",
+          "amount": 1757,
+          "delay_days": 29,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-21": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-121",
+          "name": "Desk stand 21"
+        }
+      ],
+      "inventory": {
+        "SKU-121": 33
+      },
+      "tickets": {
+        "T-21": {
+          "order": "ORD-2021",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-0"
+    }
+  },
+  {
+    "task_id": "ecommerce-22",
+    "title": "Check replacement stock · 22",
+    "domain": "ecommerce",
+    "difficulty": "medium",
+    "instructions": "Check available units for SKU-122 and submit the count.",
+    "input_data": {
+      "order_id": "ORD-2022",
+      "ticket_id": "T-22",
+      "sku": "SKU-122"
+    },
+    "expected_output": 34,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "check_inventory"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2022": {
+          "customer": "P-22",
+          "sku": "SKU-122",
+          "amount": 1774,
+          "delay_days": 30,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-22": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-122",
+          "name": "Desk stand 22"
+        }
+      ],
+      "inventory": {
+        "SKU-122": 34
+      },
+      "tickets": {
+        "T-22": {
+          "order": "ORD-2022",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-1"
+    }
+  },
+  {
+    "task_id": "ecommerce-23",
+    "title": "Assess refund eligibility · 23",
+    "domain": "ecommerce",
+    "difficulty": "easy",
+    "instructions": "Inspect ORD-2023. Refunds require seven days of delay. Submit eligibility as a boolean.",
+    "input_data": {
+      "order_id": "ORD-2023",
+      "ticket_id": "T-23",
+      "sku": "SKU-123"
+    },
+    "expected_output": false,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_order"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2023": {
+          "customer": "P-23",
+          "sku": "SKU-123",
+          "amount": 1791,
+          "delay_days": 3,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-23": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-123",
+          "name": "Desk stand 23"
+        }
+      ],
+      "inventory": {
+        "SKU-123": 35
+      },
+      "tickets": {
+        "T-23": {
+          "order": "ORD-2023",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-2"
+    }
+  },
+  {
+    "task_id": "ecommerce-24",
+    "title": "Release pending order · 24",
+    "domain": "ecommerce",
+    "difficulty": "medium",
+    "instructions": "Look up ORD-2024, mark it shipped, then submit its status.",
+    "input_data": {
+      "order_id": "ORD-2024",
+      "ticket_id": "T-24",
+      "sku": "SKU-124"
+    },
+    "expected_output": "shipped",
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_order",
+        "update_order_status"
+      ],
+      "state": {
+        "orders": {
+          "ORD-2024": {
+            "status": "shipped"
+          }
+        }
+      }
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2024": {
+          "customer": "P-24",
+          "sku": "SKU-124",
+          "amount": 1808,
+          "delay_days": 32,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-24": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-124",
+          "name": "Desk stand 24"
+        }
+      ],
+      "inventory": {
+        "SKU-124": 36
+      },
+      "tickets": {
+        "T-24": {
+          "order": "ORD-2024",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-3"
+    }
+  },
+  {
+    "task_id": "ecommerce-25",
+    "title": "Retrieve charged amount · 25",
+    "domain": "ecommerce",
+    "difficulty": "easy",
+    "instructions": "Look up ORD-2025 and submit the charged amount in cents.",
+    "input_data": {
+      "order_id": "ORD-2025",
+      "ticket_id": "T-25",
+      "sku": "SKU-125"
+    },
+    "expected_output": 1825,
+    "evaluation_criteria": {
+      "strategy": "exact",
+      "sequence": [
+        "get_order"
+      ],
+      "state": {}
+    },
+    "allowed_tools": [
+      "get_order",
+      "check_inventory",
+      "process_simulated_refund",
+      "update_ticket",
+      "update_order_status",
+      "submit"
+    ],
+    "initial_environment_state": {
+      "orders": {
+        "ORD-2025": {
+          "customer": "P-25",
+          "sku": "SKU-125",
+          "amount": 1825,
+          "delay_days": 33,
+          "refunded": false,
+          "status": "pending"
+        }
+      },
+      "customers": {
+        "P-25": {
+          "tier": "standard"
+        }
+      },
+      "products": [
+        {
+          "sku": "SKU-125",
+          "name": "Desk stand 25"
+        }
+      ],
+      "inventory": {
+        "SKU-125": 37
+      },
+      "tickets": {
+        "T-25": {
+          "order": "ORD-2025",
+          "status": "open"
+        }
+      }
+    },
+    "max_steps": 8,
+    "max_seconds": 60,
+    "metadata": {
+      "synthetic": true,
+      "family": "ecommerce-4"
+    }
+  }
+]

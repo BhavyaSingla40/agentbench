@@ -1,0 +1,3 @@
+FROM python:3.12.11-alpine
+USER 65534:65534
+WORKDIR /tmp

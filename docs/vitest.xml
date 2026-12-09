@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="4" failures="0" errors="0" time="0.0670017">
+    <testsuite name="tests/format.test.js" timestamp="2026-12-09T21:42:46.808Z" hostname="Bhavya-Singla" tests="2" failures="0" errors="0" skipped="0" time="0.0505362">
+        <testcase classname="tests/format.test.js" name="unmeasured values have a distinct display" time="0.0465858">
+        </testcase>
+        <testcase classname="tests/format.test.js" name="renders field errors from FastAPI" time="0.0006904">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/ui.test.jsx" timestamp="2026-12-09T21:42:46.821Z" hostname="Bhavya-Singla" tests="2" failures="0" errors="0" skipped="0" time="0.0164655">
+        <testcase classname="tests/ui.test.jsx" name="empty results and API errors are visible" time="0.0125035">
+        </testcase>
+        <testcase classname="tests/ui.test.jsx" name="controls receive accessible labels" time="0.0016105">
+        </testcase>
+    </testsuite>
+</testsuites>
