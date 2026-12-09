@@ -74,3 +74,12 @@ def test_numeric_tolerance():
     env.step({"tool": "submit", "arguments": {"answer": 3.05}})
     result = evaluate(env, WEIGHTS, 0, 1)
     assert result["success"] and not result["exact_match"]
+
+
+@pytest.mark.parametrize("submitted, reward", [([True], 0.0), ([1.0], 0.0), ([1], 1.0)])
+def test_terminal_reward_matches_typed_json_grading(submitted, reward):
+    task = {**TASKS[0], "expected_output": {"values": [1]}, "evaluation_criteria": {}}
+    env = ENVIRONMENTS[task["domain"]](task)
+    env.step({"tool": "submit", "arguments": {"answer": {"values": submitted}}})
+    assert env.calculate_reward() == reward
+    assert evaluate(env, WEIGHTS, 0, 1)["exact_match"] == bool(reward)

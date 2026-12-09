@@ -16,11 +16,15 @@ def contains(actual, expected):
     return type(actual) is type(expected) and actual == expected
 
 
+def exact_match(actual, expected):
+    return contains(actual, expected) and contains(expected, actual)
+
+
 def evaluate(env, weights, invalid, count, case_rate=None):
     spec = env.task
     criteria = spec["evaluation_criteria"]
     expected, actual = spec["expected_output"], env.answer
-    exact = contains(actual, expected) and contains(expected, actual)
+    exact = exact_match(actual, expected)
     strategy = criteria.get("strategy", "exact")
     correct = exact
     if strategy == "case_insensitive":

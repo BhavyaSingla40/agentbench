@@ -4,6 +4,8 @@ from copy import deepcopy
 from collections import Counter
 from inspect import signature
 
+from .evaluation import exact_match
+
 
 class Environment:
     actions = ()
@@ -38,7 +40,9 @@ class Environment:
         return self.done
 
     def calculate_reward(self):
-        return float(self.done and self.answer == self.task["expected_output"])
+        return float(
+            self.done and exact_match(self.answer, self.task["expected_output"])
+        )
 
     def step(self, action):
         if self.done or action["tool"] not in self.get_available_actions():
