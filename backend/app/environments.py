@@ -61,8 +61,14 @@ class Commerce(Environment):
         "update_order_status",
     )
 
+    def reset(self):
+        self.inspected_orders = set()
+        return super().reset()
+
     def get_order(self, order_id):
-        return deepcopy(self.state["orders"][order_id])
+        order = self.state["orders"][order_id]
+        self.inspected_orders.add(order_id)
+        return deepcopy(order)
 
     def search_products(self, term):
         return [
@@ -83,7 +89,7 @@ class Commerce(Environment):
         if (
             order["delay_days"] < 7
             or order["refunded"]
-            or "get_order" not in self.history
+            or order_id not in self.inspected_orders
         ):
             raise ValueError(
                 "Refund policy requires prior lookup, seven days delay and no prior refund"
